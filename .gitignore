@@ -1,0 +1,22 @@
+# Bin / obj
+**/bin/
+**/obj/
+
+# SQLite database files (runtime data, not source)
+*.db
+*.db-shm
+*.db-wal
+
+# Frontend
+node_modules/
+dist/
+.vite/
+
+# IDE
+.vs/
+.idea/
+*.user
+
+# OS
+Thumbs.db
+.DS_Store

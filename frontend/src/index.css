@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* Class-based dark mode for Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f1f3f7;
+  --sidebar: #ffffff;
+  --border: #e7e9ef;
+  --foreground: #1c1e26;
+  --muted: #6b7280;
+  --muted-2: #9aa1ab;
+
+  --primary: #6366f1;
+  --primary-foreground: #ffffff;
+  --primary-soft: #eef0fe;
+  --primary-light: #6366f1;
+
+  --accent: #7c5cfc;
+  --accent-soft: #f3effe;
+
+  --success: #16a34a;
+  --success-soft: #e7f6ec;
+
+  --danger: #dc2626;
+  --danger-soft: #fdeaea;
+
+  --warning: #d97706;
+  --warning-soft: #fdf3dc;
+
+  --info: #2563eb;
+  --info-soft: #e8f1fe;
+}
+
+.dark {
+  --background: #0f1117;
+  --surface: #141720;
+  --surface-2: #1a1f2b;
+  --sidebar: #141720;
+  --border: #252b36;
+  --foreground: #f3f4f6;
+  --muted: #9ca3af;
+  --muted-2: #6b7280;
+
+  --primary: #6366f1;
+  --primary-foreground: #ffffff;
+  --primary-soft: #232a41;
+  --primary-light: #818cf8;
+
+  --accent: #818cf8;
+  --accent-soft: #232a41;
+
+  --success: #22c55e;
+  --success-soft: #16301f;
+
+  --danger: #ef4444;
+  --danger-soft: #3a1e20;
+
+  --warning: #f59e0b;
+  --warning-soft: #3a2c12;
+
+  --info: #3b82f6;
+  --info-soft: #1a2a44;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-sidebar: var(--sidebar);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-light: var(--primary-light);
+
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  --shadow-card: 0 1px 2px rgb(10 12 20 / 0.06);
+  --shadow-card-hover: 0 2px 10px rgb(10 12 20 / 0.1);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted-2) transparent;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Subtle scrollbar that blends with the surface */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted-2);
+  border-radius: 8px;
+  border: 3px solid var(--background);
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--foreground);
+}
