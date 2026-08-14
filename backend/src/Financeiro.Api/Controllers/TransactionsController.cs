@@ -1,9 +1,11 @@
 using Financeiro.Application.Transactions;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Financeiro.Api.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/transactions")]
 public class TransactionsController : ControllerBase
 {

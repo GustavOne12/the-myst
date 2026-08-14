@@ -1,9 +1,11 @@
 using Financeiro.Application.Categories;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Financeiro.Api.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/categories")]
 public class CategoriesController : ControllerBase
 {

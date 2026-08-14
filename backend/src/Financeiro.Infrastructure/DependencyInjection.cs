@@ -1,4 +1,5 @@
 using Financeiro.Application.Accounts;
+using Financeiro.Application.Auth;
 using Financeiro.Application.Categories;
 using Financeiro.Application.Common.Interfaces;
 using Financeiro.Application.Installments;
@@ -7,6 +8,7 @@ using Financeiro.Application.Recurrences;
 using Financeiro.Application.Transactions;
 using Financeiro.Infrastructure.Persistence;
 using Financeiro.Infrastructure.Persistence.Repositories;
+using Financeiro.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -34,6 +36,9 @@ public static class DependencyInjection
         services.AddScoped<RecurrenceService>();
         services.AddScoped<InstallmentPlanService>();
         services.AddScoped<ProjectionService>();
+        services.AddScoped<AuthService>();
+
+        services.AddSingleton<IPasswordHasher, PasswordHasher>();
 
         return services;
     }

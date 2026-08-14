@@ -1,8 +1,13 @@
+using System.Text;
+using Financeiro.Api.Auth;
 using Financeiro.Api.Middleware;
 using Financeiro.Application.Accounts;
+using Financeiro.Application.Common.Interfaces;
 using Financeiro.Infrastructure;
 using Financeiro.Infrastructure.Persistence;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +15,30 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 builder.Services.AddInfrastructure(builder.Configuration);
+
+var authConfig = builder.Configuration.GetSection("Auth");
+var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(authConfig["Key"]!));
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.MapInboundClaims = false;
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = authConfig["Issuer"] ?? "gds-financeiro",
+            ValidateAudience = true,
+            ValidAudience = authConfig["Audience"] ?? "gds-financeiro",
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = signingKey,
+            ClockSkew = TimeSpan.FromMinutes(1),
+        };
+    });
+
+builder.Services.AddAuthorization();
+
+builder.Services.AddSingleton<ITokenProvider>(new JwtTokenProvider(builder.Configuration));
 
 builder.Services.AddCors(options =>
 {
@@ -45,6 +74,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseCors("Frontend");
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 
 app.MapGet("/api/health", () => Results.Ok(new { status = "ok", timestamp = DateTime.UtcNow }));

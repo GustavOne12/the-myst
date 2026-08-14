@@ -1,9 +1,11 @@
 using Financeiro.Application.Installments;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Financeiro.Api.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/installments")]
 public class InstallmentsController : ControllerBase
 {

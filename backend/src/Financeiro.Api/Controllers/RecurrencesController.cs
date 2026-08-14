@@ -1,9 +1,11 @@
 using Financeiro.Application.Recurrences;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Financeiro.Api.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/recurrences")]
 public class RecurrencesController : ControllerBase
 {

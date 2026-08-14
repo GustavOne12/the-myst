@@ -1,8 +1,9 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import { Moon, Sun, Wallet } from 'lucide-react'
+import { LogOut, Moon, Sun, Wallet } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 import { useTheme } from '@/contexts/theme'
+import { useAuth } from '@/contexts/auth'
 import { navGroups } from '@/components/layout/navigation'
 
 function Brand() {
@@ -66,6 +67,8 @@ function SidebarLink({ to, label, icon: Icon }: { to: string; label: string; ico
 }
 
 export function AppShell() {
+  const { logout } = useAuth()
+
   return (
     <div className="min-h-screen">
       <aside className="fixed inset-y-0 left-0 z-40 flex w-16 flex-col border-r border-border bg-sidebar md:w-64">
@@ -84,7 +87,15 @@ export function AppShell() {
             </div>
           ))}
         </nav>
-        <div className="flex items-center justify-center border-t border-border p-4 md:justify-end">
+        <div className="flex items-center justify-center gap-1 border-t border-border p-4 md:justify-end">
+          <button
+            type="button"
+            onClick={logout}
+            title="Sair"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+          >
+            <LogOut className="h-4 w-4" />
+          </button>
           <ThemeToggle />
         </div>
       </aside>

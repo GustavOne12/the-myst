@@ -1,9 +1,11 @@
 using Financeiro.Application.Projection;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Financeiro.Api.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/projection")]
 public class ProjectionController : ControllerBase
 {

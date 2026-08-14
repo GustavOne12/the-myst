@@ -1,9 +1,11 @@
 using Financeiro.Application.Accounts;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Financeiro.Api.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/accounts")]
 public class AccountsController : ControllerBase
 {

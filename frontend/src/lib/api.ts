@@ -1,7 +1,9 @@
 /**
  * Thin fetch wrapper for the REST API.
- * All API calls go through the Vite dev-server proxy (`/api`).
+ * Attaches the bearer token (when present) and signals auth expiry on 401.
  */
+
+import { getToken, notifyUnauthorized } from '@/lib/token'
 
 export class ApiError extends Error {
   status: number
@@ -13,15 +15,17 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`/api${path}`, {
-    headers: {
-      'Content-Type': 'application/json',
-      ...(init?.headers ?? {}),
-    },
-    ...init,
-  })
+  const token = getToken()
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...(init?.headers as Record<string, string> | undefined),
+  }
+
+  const response = await fetch(`/api${path}`, { ...init, headers })
 
   if (!response.ok) {
+    if (response.status === 401 && token) notifyUnauthorized()
     const body = await response.json().catch(() => null)
     throw new ApiError(response.status, body?.detail ?? `Request failed (${response.status})`)
   }

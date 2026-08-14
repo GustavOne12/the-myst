@@ -18,6 +18,7 @@ public class FinanceiroDbContext : DbContext, IUnitOfWork
     public DbSet<Recurrence> Recurrences => Set<Recurrence>();
     public DbSet<Goal> Goals => Set<Goal>();
     public DbSet<Transfer> Transfers => Set<Transfer>();
+    public DbSet<User> Users => Set<User>();
 
     public override Task<int> SaveChangesAsync(CancellationToken ct = default)
     {
